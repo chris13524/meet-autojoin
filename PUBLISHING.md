@@ -20,6 +20,7 @@ Google's OAuth verification and the Web Store both need a public homepage and pr
 2. After a minute they're live at:
    - Homepage: `https://chris13524.github.io/meet-autojoin/`
    - Privacy policy: `https://chris13524.github.io/meet-autojoin/privacy.html`
+   - Terms of service: `https://chris13524.github.io/meet-autojoin/terms.html`
 
 ## 2. Create the Web Store draft (to get the extension ID)
 
@@ -42,7 +43,7 @@ At [console.cloud.google.com](https://console.cloud.google.com):
 2. **Google Auth Platform → Branding**
    - App name (see the name check above), user support email
    - App logo: `store/oauth-logo-120.png` (120×120)
-   - Home page and privacy policy: the two GitHub Pages URLs
+   - Home page, privacy policy and terms of service: the three GitHub Pages URLs
    - Authorized domains: `chris13524.github.io`. Verify ownership in
      [Google Search Console](https://search.google.com/search-console) with the HTML-tag method:
      add the `<meta>` tag to `docs/index.html`.

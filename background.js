@@ -1,7 +1,7 @@
 import { DEFAULT_CLIENT_ID } from "./config.js";
 import { occurrences, isExpired } from "./manual.js";
 
-// Meet Auto-Join: background service worker.
+// Auto-Join Muted: background service worker.
 // - Signs in to Google Calendar (read-only) and lists Meet events from 1h ago to 24h ahead.
 // - Keeps track of which events you've checked, and opens + auto-joins them at start time.
 
@@ -353,7 +353,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
         chrome.notifications.create({
           type: "basic",
           iconUrl: "icons/128.png",
-          title: "Meet Auto-Join",
+          title: "Auto-Join Muted",
           message: msg.reason || "Didn't join: couldn't confirm mic and camera were off.",
         });
     },

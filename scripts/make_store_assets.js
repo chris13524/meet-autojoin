@@ -80,8 +80,8 @@ const b64 = f => "data:image/png;base64," + fs.readFileSync(f).toString("base64"
   await page.setViewportSize({ width: 440, height: 280 });
   await page.setContent(`<body style="margin:0;width:440px;height:280px;${font}background:#1a73e8;color:#fff;display:flex;align-items:center;gap:22px;padding:0 34px;box-sizing:border-box">
     <img src="${icon}" width="104" style="border-radius:22px;box-shadow:0 0 0 3px rgba(255,255,255,.35)">
-    <div><div style="font-size:30px;font-weight:700;line-height:1.1">Meet Auto-Join</div>
-    <div style="font-size:17px;opacity:.9;margin-top:10px;line-height:1.35">Auto-join meetings you pick, mic and camera off</div></div></body>`);
+    <div><div style="font-size:27px;font-weight:700;line-height:1.15">Auto-Join Muted<br>&amp; Camera Off</div>
+    <div style="font-size:17px;opacity:.9;margin-top:10px;line-height:1.35">for Google Meet</div></div></body>`);
   await page.screenshot({ path: path.join(OUT, "promo-440x280.png"), scale: "css" });
   fs.unlinkSync(shot);
   fs.unlinkSync(shot2);

@@ -1,4 +1,4 @@
-# Publishing Meet Auto-Join
+# Publishing Auto-Join Muted & Camera Off for Google Meet
 
 Pasting Meet links works for everyone with no setup. The steps below are for the **Google Calendar**
 feature (your built-in OAuth client) and the **Chrome Web Store** listing.
@@ -6,10 +6,9 @@ feature (your built-in OAuth client) and the **Chrome Web Store** listing.
 Order matters: the Web Store assigns the extension's ID, and the OAuth client needs that ID in its
 redirect URI. So: **pages → store draft (get ID) → OAuth project → finish & submit.**
 
-> **Name check.** Google's OAuth branding rules and the Web Store's trademark rules don't allow names that
-> look like they come from Google. "Meet Auto-Join" could be flagged during review. Safer:
-> **"Auto-Join for Google Meet"** ("for Google Meet" is the accepted pattern). Rename in `manifest.json`
-> (`name`), `popup.html`, `docs/` and the OAuth consent screen before you submit.
+> **Name.** Use **Auto-Join Muted & Camera Off for Google Meet** everywhere, including the OAuth consent screen app name. Google's
+> reviewers check that it matches the store listing and homepage. The "for Google Meet" pattern keeps it from
+> looking like an official Google product. `short_name` (**Auto-Join Muted**) is used in the toolbar and popup.
 
 ## 1. Host the homepage and privacy policy (GitHub Pages)
 

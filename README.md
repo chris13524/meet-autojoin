@@ -1,4 +1,4 @@
-# Meet Auto-Join (Muted)
+# Auto-Join Muted & Camera Off for Google Meet
 
 A Chromium extension (Chrome, Edge, Brave, Arc…) that automatically joins the Google Meet meetings you
 pick, with your **microphone and camera off**. It only clicks Join after both toggles show as off. If it

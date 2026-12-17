@@ -70,7 +70,7 @@
       document.documentElement.appendChild(banner);
     }
     banner.style.background = ok ? "#1a73e8" : "#d93025";
-    banner.textContent = "Meet Auto-Join: " + text;
+    banner.textContent = "Auto-Join Muted: " + text;
   }
   const hideBannerSoon = () => setTimeout(() => banner?.remove(), 6000);
 

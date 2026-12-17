@@ -25,5 +25,9 @@ for s in (16, 32, 48, 128):
     draw(s).save(ROOT / "icons" / f"{s}.png")
 # Google OAuth consent screen: 120x120, square, opaque (Google applies its own rounding).
 draw(120, rounded=False).convert("RGB").save(ROOT / "store" / "oauth-logo-120.png")
+# Chrome Web Store listing icon: 128x128 with 96x96 artwork and 16px transparent padding.
+store_icon = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+store_icon.paste(draw(96), (16, 16), draw(96))
+store_icon.save(ROOT / "store" / "store-icon-128.png")
 draw(512).save(ROOT / "store" / "icon-512.png")
 print("icons written")

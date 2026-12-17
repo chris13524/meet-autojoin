@@ -79,7 +79,7 @@ Re-run `./scripts/package.sh` (now with your client ID) and upload the new zip t
   > camera, confirms they're off, then clicks Join. It also gets past the "this call is being recorded"
   > notice. Meetings you didn't choose are never joined. No servers, no tracking.
 - Category: *Productivity / Workflow & Planning*
-- Icon: `icons/128.png`. Screenshots: `store/screenshot-1280x800.png`, `store/screenshot-2-1280x800.png`.
+- Icon: `store/store-icon-128.png` (128×128, 96×96 artwork with transparent padding). Screenshots: `store/screenshot-1280x800.png`, `store/screenshot-2-1280x800.png`.
   Small promo tile: `store/promo-440x280.png`
 - Homepage URL and support URL (GitHub issues)
 

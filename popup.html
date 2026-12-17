@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meet Auto-Join</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Meet Auto-Join</h1>
+    <span class="sub">mic + camera off</span>
+    <button id="refresh" class="icon" title="Refresh" hidden>↻</button>
+    <button id="gear" class="icon" title="Settings">⚙</button>
+  </header>
+
+  <section id="setup" hidden>
+    <h2>One-time setup</h2>
+    <p>Calendar access needs your own Google OAuth Client ID (free, ~5 minutes):</p>
+    <ol>
+      <li>Open <a href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com" target="_blank">Google Cloud Console → Google Calendar API</a>, pick or create a project, click <b>Enable</b>.</li>
+      <li>Go to <a href="https://console.cloud.google.com/auth/branding" target="_blank">Google Auth Platform</a> and configure the consent screen (Audience: <b>External</b> and add yourself as a test user, or <b>Internal</b> for Workspace).</li>
+      <li>Under <a href="https://console.cloud.google.com/auth/clients" target="_blank">Clients</a>, create a client of type <b>Web application</b>. Add this <b>Authorized redirect URI</b>:
+        <div class="copy"><code id="redirect"></code><button id="copyRedirect">Copy</button></div>
+      </li>
+      <li>Paste the Client ID here:</li>
+    </ol>
+    <div class="row">
+      <input id="clientId" placeholder="xxxxxxxx.apps.googleusercontent.com" spellcheck="false">
+      <button id="saveClient" class="primary">Save</button>
+    </div>
+  </section>
+
+  <section id="signin" hidden>
+    <p>Connect your Google Calendar to see your upcoming Meet meetings.</p>
+    <button id="connect" class="primary">Connect Google Calendar</button>
+    <p id="signinErr" class="err"></p>
+  </section>
+
+  <section id="settings" hidden>
+    <label>Join
+      <select id="lead">
+        <option value="0">at start time</option>
+        <option value="1">1 min early</option>
+        <option value="2">2 min early</option>
+        <option value="5">5 min early</option>
+      </select>
+    </label>
+    <p class="muted" id="account"></p>
+    <div class="row">
+      <button id="changeClient">Change Client ID</button>
+      <button id="signout">Disconnect</button>
+    </div>
+  </section>
+
+  <main id="list" hidden></main>
+
+  <footer id="foot"></footer>
+  <script src="popup.js"></script>
+</body>
+</html>

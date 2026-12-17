@@ -30,7 +30,7 @@ Google's OAuth verification and the Web Store both need a public homepage and pr
    ./scripts/package.sh
    ```
 3. Dashboard → **New item** → upload `dist/meet-autojoin-<version>.zip`. **Don't submit yet.**
-4. Copy the 32-letter **item ID** shown for the draft. Your redirect URI is `https://<ITEM_ID>.chromiumapp.org/`.
+4. Copy the 32-letter **item ID** shown for the draft. This extension's is `jeohcpejpbfegkidcgnialdhmillfhko`, so the redirect URI is `https://jeohcpejpbfegkidcgnialdhmillfhko.chromiumapp.org/`.
 5. Recommended: **Package → View public key**, and paste that value as `"key"` in `manifest.json`.
    Your local *Load unpacked* copy then has the same ID as the store version, so one redirect URI covers both.
 
@@ -50,7 +50,7 @@ At [console.cloud.google.com](https://console.cloud.google.com):
 3. **Audience**: User type **External** → **Publish app** (status *In production*).
 4. **Data Access → Add or remove scopes**: add `https://www.googleapis.com/auth/calendar.events.readonly`.
 5. **Clients → Create client → Web application.** Authorized redirect URIs:
-   - `https://<ITEM_ID>.chromiumapp.org/` (store ID from step 2)
+   - `https://jeohcpejpbfegkidcgnialdhmillfhko.chromiumapp.org/` (Web Store item `jeohcpejpbfegkidcgnialdhmillfhko`)
    - `https://hlaekpfkbfiojnafojlapalgaodamfci.chromiumapp.org/` (current dev ID; not needed if you did 2.5)
 6. Put the Client ID in `config.js`:
    ```js

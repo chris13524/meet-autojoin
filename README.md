@@ -1,43 +1,39 @@
 # Meet Auto-Join (Muted)
 
-A Chromium extension (Chrome, Edge, Brave, Arc…). Click the toolbar icon to see your Google Meet
-meetings from the **past hour through the next 24 hours** and check the ones to auto-join.
-At start time it opens the meeting, turns the **mic and camera off**, and clicks **Join now** (or
-**Ask to join**). It only clicks Join after both toggles show as off. If it can't confirm that, it
-doesn't join and shows a notification.
+A Chromium extension (Chrome, Edge, Brave, Arc…) that automatically joins the Google Meet meetings you
+pick, with your **microphone and camera off**. It only clicks Join after both toggles show as off. If it
+can't confirm that, it doesn't join and shows a notification. It also gets past the "this call is being
+recorded / transcribed" notice.
 
-- **Checkbox**: auto-join that one occurrence.
-- **Every time (recurring)**: auto-join every future occurrence of a recurring meeting.
-- **Checking an in-progress meeting** joins it right away.
-- **Join muted**: join now, muted, without checking.
-- ⚙ **Settings**: join at start time or 1/2/5 minutes early (default: 1 min early).
+Two ways to pick meetings:
 
-Meet links you open yourself are never auto-joined. Only meetings you checked are.
+- **Paste a Meet link (no sign-in):** click **＋**, paste the link, and choose a one-time date and time
+  or a weekly schedule.
+- **Google Calendar (optional):** connect your calendar and check meetings from the past hour through the
+  next 24 hours. **Every time** covers all occurrences of a recurring meeting. Checking an in-progress
+  meeting joins it right away.
 
-## Install
+Every row has a **Join muted** button for joining immediately. ⚙ sets how early to join (default 1 min).
+Meet links you open yourself are never auto-joined.
 
-1. Open `chrome://extensions` (or `edge://extensions`, `brave://extensions`) and turn on **Developer mode**.
-2. Click **Load unpacked** and pick this folder. The extension ID will be `hlaekpfkbfiojnafojlapalgaodamfci`
-   (fixed by the `key` in `manifest.json`).
+## Install (development)
 
-## One-time Google setup (~5 min)
+1. Open `chrome://extensions` (or `edge://`, `brave://`) and turn on **Developer mode**.
+2. Click **Load unpacked** and pick this folder (ID `hlaekpfkbfiojnafojlapalgaodamfci`, fixed by `key` in `manifest.json`).
 
-The extension reads your calendar (read-only) with your own OAuth client:
+## Google Calendar sign-in
 
-1. In Google Cloud Console, enable the **Google Calendar API** for a project.
-2. **Google Auth Platform → Branding/Audience**: set up the consent screen. Choose *Internal* if you use
-   Google Workspace and that's allowed. Otherwise choose *External* and add yourself as a **test user**.
-3. **Clients → Create client → Web application**, with this Authorized redirect URI:
-   `https://hlaekpfkbfiojnafojlapalgaodamfci.chromiumapp.org/`
-4. Paste the Client ID into the extension popup, then click **Connect Google Calendar**.
+The extension signs in with the built-in OAuth client set in `config.js`. Users can use their own Google
+Cloud OAuth client under ⚙ → **Use my own OAuth client…**, which walks them through it. If `config.js` has
+no client ID, connecting Calendar requires your own client; pasting links always works.
 
-The access token is refreshed silently while you're signed in to Google in this browser.
+Publishing to the Chrome Web Store and setting up the OAuth project: see [PUBLISHING.md](PUBLISHING.md).
 
 ## Notes / limits
 
-- The browser must be running at meeting time (the extension wakes itself up; the computer can't be asleep).
-  If an alarm fires late, it still joins up to 10 minutes after the start time.
-- Only your **primary** calendar is read; declined events are hidden.
-- Mute detection uses Meet's `data-is-muted` toggles. Labels are matched in English, and other languages
-  fall back to toggle order. The Join button is matched by English text ("Join now", "Ask to join").
-  If Google changes Meet's UI, auto-join fails safe: it won't join.
+- The browser must be running at meeting time, with the computer awake. If an alarm fires late, it still
+  joins up to 10 minutes after the start.
+- Calendar: only your **primary** calendar is read, and declined events are hidden.
+- Mute detection uses Meet's `data-is-muted` toggles. Labels are matched in English (other languages fall
+  back to toggle order), and the Join button is matched by English text. If Google changes Meet's page
+  layout, auto-join fails safe: it doesn't join.

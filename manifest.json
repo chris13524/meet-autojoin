@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Meet Auto-Join (Muted)",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Pick meetings from your Google Calendar to auto-join on Google Meet, with microphone and camera turned off.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAp9R2G6DejWxAlRF0RvXCB7Jf2nJ4ozFulzQ0K/b8G+pVxDDCFQ8gCIhhR569MtnmMtTRcean7g37hVklp8O10G0K3I0GdOrkrIap3rpBOSJtsJGyG28fENpfX+KIEZ1qrKYnLmQ6KrBG5Z+Lr0DsAZLjr5yUNZaxbWoJC1059VisyfFsLioNapd84wNI7Oly5GUd+0M4155EN0izlT6qDg2Zj8cRJ2JwgsR0kx/uv3vO9UCiqDeamMxanfWD7enWRc3XgByfwbINRKF8fEZ+McxeBT1B38FT1jy4/+Zb0bVBduPgeZz2yqE5Suj3RtjRqy62PamfX0eAe48K35mYowIDAQAB",
   "permissions": [
@@ -13,7 +13,7 @@
   "host_permissions": [
     "https://meet.google.com/*",
     "https://www.googleapis.com/*",
-    "https://hlaekpfkbfiojnafojlapalgaodamfci.chromiumapp.org/*"
+    "https://*.chromiumapp.org/*"
   ],
   "background": {
     "service_worker": "background.js",
@@ -21,10 +21,17 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Meet Auto-Join"
+    "default_title": "Meet Auto-Join",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
   },
   "icons": {
     "16": "icons/16.png",
+    "32": "icons/32.png",
     "48": "icons/48.png",
     "128": "icons/128.png"
   },

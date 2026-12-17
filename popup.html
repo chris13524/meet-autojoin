@@ -9,13 +9,33 @@
   <header>
     <h1>Meet Auto-Join</h1>
     <span class="sub">mic + camera off</span>
-    <button id="refresh" class="icon" title="Refresh" hidden>↻</button>
+    <button id="add" class="icon" title="Add a Meet link">＋</button>
+    <button id="refresh" class="icon" title="Refresh">↻</button>
     <button id="gear" class="icon" title="Settings">⚙</button>
   </header>
 
+  <section id="settings" hidden>
+    <label>Join
+      <select id="lead">
+        <option value="0">at start time</option>
+        <option value="1">1 min early</option>
+        <option value="2">2 min early</option>
+        <option value="5">5 min early</option>
+      </select>
+    </label>
+    <p class="muted" id="account"></p>
+    <p class="muted" id="clientInfo"></p>
+    <div class="row wrap">
+      <button id="connect2">Connect Google Calendar</button>
+      <button id="signout">Disconnect Calendar</button>
+      <button id="changeClient">Use my own OAuth client…</button>
+      <button id="revertClient" hidden>Use built-in client</button>
+    </div>
+  </section>
+
   <section id="setup" hidden>
-    <h2>One-time setup</h2>
-    <p>Calendar access needs your own Google OAuth Client ID (free, ~5 minutes):</p>
+    <h2 id="setupTitle">Use your own OAuth client</h2>
+    <p id="setupIntro"></p>
     <ol>
       <li>Open <a href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com" target="_blank">Google Cloud Console → Google Calendar API</a>, pick or create a project, click <b>Enable</b>.</li>
       <li>Go to <a href="https://console.cloud.google.com/auth/branding" target="_blank">Google Auth Platform</a> and configure the consent screen (Audience: <b>External</b> and add yourself as a test user, or <b>Internal</b> for Workspace).</li>
@@ -28,33 +48,53 @@
       <input id="clientId" placeholder="xxxxxxxx.apps.googleusercontent.com" spellcheck="false">
       <button id="saveClient" class="primary">Save</button>
     </div>
+    <p><button id="cancelSetup">Cancel</button></p>
   </section>
 
-  <section id="signin" hidden>
-    <p>Connect your Google Calendar to see your upcoming Meet meetings.</p>
-    <button id="connect" class="primary">Connect Google Calendar</button>
-    <p id="signinErr" class="err"></p>
-  </section>
-
-  <section id="settings" hidden>
-    <label>Join
-      <select id="lead">
-        <option value="0">at start time</option>
-        <option value="1">1 min early</option>
-        <option value="2">2 min early</option>
-        <option value="5">5 min early</option>
+  <section id="addForm" hidden>
+    <h2>Add a Meet link</h2>
+    <p class="muted">No Google sign-in needed. It'll be joined muted at the time you set.</p>
+    <input id="mLink" class="full" placeholder="https://meet.google.com/abc-defg-hij" spellcheck="false">
+    <input id="mTitle" class="full" placeholder="Name (optional)">
+    <div class="seg">
+      <label><input type="radio" name="mType" value="once" checked> One time</label>
+      <label><input type="radio" name="mType" value="weekly"> Weekly</label>
+    </div>
+    <div id="onceFields"><input type="datetime-local" id="mAt"></div>
+    <div id="weeklyFields" hidden>
+      <div class="days" id="mDays"></div>
+      <input type="time" id="mTime">
+    </div>
+    <label class="inline">Length
+      <select id="mDur">
+        <option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option>
+        <option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option>
       </select>
     </label>
-    <p class="muted" id="account"></p>
+    <p id="mErr" class="err"></p>
     <div class="row">
-      <button id="changeClient">Change Client ID</button>
-      <button id="signout">Disconnect</button>
+      <button id="mSave" class="primary">Add</button>
+      <button id="mCancel">Cancel</button>
     </div>
   </section>
 
-  <main id="list" hidden></main>
+  <section id="signin" hidden>
+    <p id="signinText">Connect Google Calendar to list your Meet meetings here automatically, or paste a Meet link with <b>＋</b>.</p>
+    <div class="row">
+      <button id="connect" class="primary">Connect Google Calendar</button>
+      <button id="notNow">Not now</button>
+    </div>
+    <p id="signinErr" class="err"></p>
+  </section>
+
+  <main id="list"></main>
+
+  <section id="links" hidden>
+    <h3>Your Meet links</h3>
+    <div id="linkList"></div>
+  </section>
 
   <footer id="foot"></footer>
-  <script src="popup.js"></script>
+  <script type="module" src="popup.js"></script>
 </body>
 </html>

@@ -11,6 +11,7 @@
     if (res?.join) autoJoin();
   });
   chrome.runtime.onMessage.addListener((msg, _s, reply) => {
+    if (msg.type === "status") return reply({ inCall: inCall() });
     if (msg.type === "join" && msg.code === code) {
       autoJoin();
       reply({ ok: true });
@@ -94,6 +95,11 @@
     if (running) return;
     running = true;
     const deadline = Date.now() + TIMEOUT_MS;
+    // Already in this call (joined by you): leave everything alone, including your mic and camera.
+    if (inCall()) {
+      running = false;
+      return;
+    }
     try {
       status("turning off mic and camera…");
       while (Date.now() < deadline) {

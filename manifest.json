@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Meet Auto-Join (Muted)",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Pick meetings from your Google Calendar to auto-join on Google Meet, with microphone and camera turned off.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuYKcayLTYfv46vHzDwlU0D59U5e7VEW2xvr0iE9quDqkFf+n1Dqc23EbAT9Zy0IV2zaIIlWMgk3KAXxagUw4/Cd43v6mhgu5HNFD9zCMm66RIxrDwUw5kE25k3lFby37mYbW+1TA7XsGDEZ3LMgMH1r+lNFQ1CsMmcVR6TCMEJEi1V1s/qMTDAhSMw0WK+gAt/wMDIdLauOtIBbbdu9vBZCymw2ALa/f7cgq03/XGeMCYdSGVWIJe7kr7paPSotut6gtCGJA/NAFxFm5hSiMc5FSWqJdGyYIf8u7OjOmjkBZZ00ttu4SnF4ewcaXKKXOEwp5kgKmXU5Fe1FL1abEgQIDAQAB",
   "permissions": [

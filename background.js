@@ -219,21 +219,51 @@ async function markFired(ev) {
   await chrome.storage.local.set({ fired });
 }
 
-async function triggerJoin(ev) {
+// Asks a Meet tab whether it's in the call. Returns true, false, or null if the tab didn't answer.
+async function tabInCall(tabId) {
+  try {
+    const r = await chrome.tabs.sendMessage(tabId, { type: "status" });
+    return !!r?.inCall;
+  } catch {
+    return null; // no content script (e.g. tab opened before the extension was installed/updated)
+  }
+}
+
+async function triggerJoin(ev, { manual = false } = {}) {
+  const tabs = await chrome.tabs.query({ url: `https://meet.google.com/${ev.code}*` });
+  const states = await Promise.all(tabs.map(t => tabInCall(t.id)));
+
+  // Already in this meeting in another tab: don't join again (just show it, if you clicked Join).
+  const live = tabs[states.indexOf(true)];
+  if (live) {
+    if (manual) {
+      await chrome.tabs.update(live.id, { active: true });
+      await chrome.windows.update(live.windowId, { focused: true });
+    }
+    return;
+  }
+
+  // A Meet tab for this meeting we can't check might be a live call. Never reload or duplicate it.
+  if (states.includes(null)) {
+    chrome.notifications.create({
+      type: "basic",
+      iconUrl: "icons/128.png",
+      title: `Didn't auto-join "${ev.title}"`,
+      message: "This meeting is already open in a tab the extension can't check. Switch to that tab to join.",
+    });
+    return;
+  }
+
   const { pending = {} } = await chrome.storage.session.get("pending");
   pending[ev.code] = Date.now();
   await chrome.storage.session.set({ pending });
 
-  const tabs = await chrome.tabs.query({ url: `https://meet.google.com/${ev.code}*` });
+  // Open but not joined yet (e.g. on the pre-join screen): join in that tab.
   if (tabs.length) {
     const tab = tabs[0];
     await chrome.tabs.update(tab.id, { active: true });
     await chrome.windows.update(tab.windowId, { focused: true });
-    try {
-      await chrome.tabs.sendMessage(tab.id, { type: "join", code: ev.code });
-    } catch {
-      await chrome.tabs.reload(tab.id); // content script will pick up `pending` on load
-    }
+    await chrome.tabs.sendMessage(tab.id, { type: "join", code: ev.code }).catch(() => {});
     return;
   }
   const wins = await chrome.windows.getAll({ windowTypes: ["normal"] });
@@ -316,7 +346,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
     joinNow: async () => {
       await markFired(msg.event);
       await rebuild();
-      await triggerJoin(msg.event);
+      await triggerJoin(msg.event, { manual: true });
     },
     result: async () => {
       if (!msg.ok)

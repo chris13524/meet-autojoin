@@ -3,7 +3,7 @@
   "name": "Meet Auto-Join (Muted)",
   "version": "1.2.0",
   "description": "Pick meetings from your Google Calendar to auto-join on Google Meet, with microphone and camera turned off.",
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAp9R2G6DejWxAlRF0RvXCB7Jf2nJ4ozFulzQ0K/b8G+pVxDDCFQ8gCIhhR569MtnmMtTRcean7g37hVklp8O10G0K3I0GdOrkrIap3rpBOSJtsJGyG28fENpfX+KIEZ1qrKYnLmQ6KrBG5Z+Lr0DsAZLjr5yUNZaxbWoJC1059VisyfFsLioNapd84wNI7Oly5GUd+0M4155EN0izlT6qDg2Zj8cRJ2JwgsR0kx/uv3vO9UCiqDeamMxanfWD7enWRc3XgByfwbINRKF8fEZ+McxeBT1B38FT1jy4/+Zb0bVBduPgeZz2yqE5Suj3RtjRqy62PamfX0eAe48K35mYowIDAQAB",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuYKcayLTYfv46vHzDwlU0D59U5e7VEW2xvr0iE9quDqkFf+n1Dqc23EbAT9Zy0IV2zaIIlWMgk3KAXxagUw4/Cd43v6mhgu5HNFD9zCMm66RIxrDwUw5kE25k3lFby37mYbW+1TA7XsGDEZ3LMgMH1r+lNFQ1CsMmcVR6TCMEJEi1V1s/qMTDAhSMw0WK+gAt/wMDIdLauOtIBbbdu9vBZCymw2ALa/f7cgq03/XGeMCYdSGVWIJe7kr7paPSotut6gtCGJA/NAFxFm5hSiMc5FSWqJdGyYIf8u7OjOmjkBZZ00ttu4SnF4ewcaXKKXOEwp5kgKmXU5Fe1FL1abEgQIDAQAB",
   "permissions": [
     "identity",
     "storage",

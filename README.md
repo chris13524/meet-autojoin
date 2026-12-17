@@ -19,7 +19,7 @@ Meet links you open yourself are never auto-joined.
 ## Install (development)
 
 1. Open `chrome://extensions` (or `edge://`, `brave://`) and turn on **Developer mode**.
-2. Click **Load unpacked** and pick this folder (ID `hlaekpfkbfiojnafojlapalgaodamfci`, fixed by `key` in `manifest.json`).
+2. Click **Load unpacked** and pick this folder (ID `jeohcpejpbfegkidcgnialdhmillfhko`, the same as the Web Store version, fixed by `key` in `manifest.json`). Don't load `dist/` zips unpacked: they have no `key`, so they get a random ID and Google sign-in fails with `redirect_uri_mismatch`.
 
 ## Google Calendar sign-in
 
